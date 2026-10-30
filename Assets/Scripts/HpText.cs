@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class HpBar : MonoBehaviour
+public class HpText : MonoBehaviour
 {
     [SerializeField] PlayerStatus status;
     [SerializeField] TextMeshProUGUI hpText;
