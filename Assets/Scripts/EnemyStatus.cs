@@ -21,10 +21,7 @@ public class EnemyStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame) 
-        {
-            TakeDamage(1);
-        }
+
     }
 
     //ダメージを受けたとき

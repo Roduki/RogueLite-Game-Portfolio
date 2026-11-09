@@ -6,10 +6,14 @@ using UnityEngine.Windows;
 public class PlayerStatus : MonoBehaviour
 {
     public event System.Action<int, int> OnHpChanged; // お知らせの窓口(メソッドを登録するための変数)を用意する
+    public event System.Action<int> OnAttackChanged; // お知らせの窓口(メソッドを登録するための変数)を用意する
 
     [SerializeField] private int hp;
     [SerializeField] private int maxHp;
+    [SerializeField]  int attack;
     [SerializeField] private GameObject statusCanvas;
+
+    public int Attack => attack;
 
     bool statusOpening = false;
 
@@ -19,6 +23,7 @@ public class PlayerStatus : MonoBehaviour
     {
         hp = maxHp;
         OnHpChanged?.Invoke(hp, maxHp);
+        OnAttackChanged?.Invoke(attack);
     }
 
     // Update is called once per frame
@@ -46,7 +51,13 @@ public class PlayerStatus : MonoBehaviour
                 OnHpChanged?.Invoke(hp, maxHp);
             }
         }
-        
+
+        // スペースキーが押されたときダメージを受ける(テスト用)
+        if (kb.spaceKey.wasPressedThisFrame)
+        {
+            TakeDamage(10);
+        }
+
     }
 
     public void TakeDamage(int damage)

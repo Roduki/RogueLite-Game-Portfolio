@@ -13,6 +13,14 @@ public class Player : MonoBehaviour
     [SerializeField] private float turnAcceleration = 60f; // 逆方向に切り返すとき
 
 
+    [Header("Objectなど")]
+    [SerializeField] private SpriteRenderer bodyRenderer; // 体のオブジェクト
+
+
+    [SerializeField] private Animator bodyAnimator; // 体(キャラクター)のアニメーション
+    [SerializeField] private GameObject visual; //playerの見た目のオブジェクト
+
+
 
     Rigidbody2D rb;
     private float inputX, inputY; // -1:左, 1:右, 0:停止
@@ -39,10 +47,17 @@ public class Player : MonoBehaviour
         if(kb.aKey.isPressed)
         {
             inputX -= 1f;
+            
+            //playerの向きの変更
+            visual.transform.localScale = new Vector3(-1f, 1f, 1f);
+
         }
         else if (kb.dKey.isPressed)
         {
             inputX += 1f;
+
+            //playerの向きの変更
+            visual.transform.localScale = new Vector3(1f, 1f, 1f);
         }
 
         inputY = 0;
@@ -54,6 +69,11 @@ public class Player : MonoBehaviour
         {
             inputY -= 1f;
         }
+
+
+        // 動きのアニメーションの切替
+        bool isMoving = rb.linearVelocity.magnitude > 0.1f;
+        bodyAnimator.SetBool("IsMoving", isMoving);
     }
 
     private void FixedUpdate()
