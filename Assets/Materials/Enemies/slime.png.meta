@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3064bd50b91a54148a9661b3af289cd5
+guid: a1d3af10560473f47824a5f2f05138fb
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -118,10 +118,10 @@ TextureImporter:
       name: slime_0
       rect:
         serializedVersion: 2
-        x: 11
+        x: 0
         y: 0
-        width: 107
-        height: 48
+        width: 16
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

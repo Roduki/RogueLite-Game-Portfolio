@@ -1,0 +1,35 @@
+using UnityEngine;
+using System.Collections;
+
+[CreateAssetMenu(menuName = "Game/Enemy Skills/ShootSkill")] // スキルの名前置き換え
+public class ShootSkill : EnemySkill
+{
+    public GameObject projectilePrefab; // 発射する弾のPrefab
+    public float projectileSpeed = 5f; // 弾の速さ
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+        
+    // スキルの中身の処理
+    public override IEnumerator Execute(EnemySkillUser user, Hurtbox target)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            Vector2 dir = ((Vector2)target.Center - user.Rb.position).normalized;
+            GameObject projectile = Instantiate(projectilePrefab, user.Rb.position, Quaternion.identity);
+            projectile.GetComponent<EnemyProjectile>().Launch(dir * projectileSpeed, damage);
+
+            yield return new WaitForSeconds(0.1f);
+        }
+        yield break;
+    }
+}
