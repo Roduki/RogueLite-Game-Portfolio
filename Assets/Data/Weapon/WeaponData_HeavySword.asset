@@ -16,5 +16,4 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: d6345e2068fb0114880cd6f4e9986d6f, type: 3}
   attack: 8
   cooldown: 0.75
-  hitboxOffset: {x: 1, y: 0}
-  hitboxSize: {x: 1.6, y: 0.6}
+  action: {fileID: 11400000, guid: 9fb2cd79ea9b2094bb0efcd0f91ea58e, type: 2}

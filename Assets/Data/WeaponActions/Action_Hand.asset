@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14e6dba0bdd13444b5a01f07659ec5c, type: 3}
+  m_Name: Action_Hand
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeAction
+  hitboxOffset: {x: 0.5, y: 0}
+  hitboxSize: {x: 0.8, y: 0.5}
+  showSlash: 0

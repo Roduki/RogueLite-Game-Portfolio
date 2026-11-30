@@ -6,11 +6,13 @@ public class StatusText : MonoBehaviour
     [SerializeField] PlayerStatus status;
     [SerializeField] TextMeshProUGUI hpText;
     [SerializeField] private TextMeshProUGUI attackText;
-    [SerializeField] private Transform fillRoot;
+    [SerializeField] private Transform fillRootHp;
+    [SerializeField] private Transform fillRootMp;
 
     void OnEnable()
     {
         status.OnHpChanged += UpdateHpText; // OnHpChangedにUpdateHpBarを登録する
+        status.OnMpChanged += UpdateMpText; // OnMpChangedにUpdateMpBarを登録する
         status.OnAttackChanged += UpdateAttackText; // OnAttackChangedにUpdateAttackTextを登録する
     }
 
@@ -27,7 +29,14 @@ public class StatusText : MonoBehaviour
 
         //HPバーの更新
         float rate = (float)hp / maxHp;
-        fillRoot.localScale = new Vector3(rate, fillRoot.localScale.y, fillRoot.localScale.z);
+        fillRootHp.localScale = new Vector3(rate, fillRootHp.localScale.y, fillRootHp.localScale.z);
+    }
+
+    void UpdateMpText(float mp, float maxMp)
+    {
+        //MPバーの更新
+        float rate = (float)mp / maxMp;
+        fillRootMp.localScale = new Vector3(rate, fillRootMp.localScale.y, fillRootMp.localScale.z);
     }
 
     void UpdateAttackText(int attack)

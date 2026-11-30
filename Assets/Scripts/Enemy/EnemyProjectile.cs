@@ -40,6 +40,8 @@ public class EnemyProjectile : MonoBehaviour
         Hurtbox hurtbox = other.GetComponent<Hurtbox>();
         if (hurtbox != null)
         {
+            if (hurtbox.Team != Team.Player) return; // 敵（自分たち）の Hurtbox は無視
+
             hurtbox.TakeHit(damage);
             Destroy(gameObject);
             return;

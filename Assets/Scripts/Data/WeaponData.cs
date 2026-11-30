@@ -9,6 +9,6 @@ public class WeaponData : ScriptableObject
     public Sprite sprite;                                  // 武器の見た目
     public int attack = 3;                                 // 武器の攻撃力
     public float cooldown = 0.35f;                         // 次に振れるまでの時間
-    public Vector2 hitboxOffset = new Vector2(1f, 0f);     // 当たり判定の位置
-    public Vector2 hitboxSize = new Vector2(1.6f, 0.5f);   // 当たり判定の大きさ
+
+    public WeaponAction action;                            // 武器(アイテム)を使ったときの動き（追加）
 }
