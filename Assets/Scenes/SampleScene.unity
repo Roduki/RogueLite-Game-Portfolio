@@ -4357,14 +4357,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 943509771953189403, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: m_Size.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 943509771953189403, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: m_Size.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 943509771953189403, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 2d95c8ae380658e49ad9c7486b46aff5, type: 3}
@@ -4376,17 +4368,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 2175951337866143266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: data
-      value: 
-      objectReference: {fileID: 11400000, guid: cf00196ac0474e74e88fa96c5fd122ce, type: 2}
     - target: {fileID: 4155178635968197680, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 4788917719492545727, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.5
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7143118111703950266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
       propertyPath: skills.Array.size
@@ -4394,10 +4378,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7143118111703950266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
       propertyPath: 'skills.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 1f2a1bdb8e1b4ce4a9d12e1f4a7f37f1, type: 2}
-    - target: {fileID: 7143118111703950266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: 'skills.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: 1f2a1bdb8e1b4ce4a9d12e1f4a7f37f1, type: 2}
     - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
@@ -4438,10 +4418,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7607904092158833503, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
-      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

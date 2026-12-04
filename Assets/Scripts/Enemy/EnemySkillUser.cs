@@ -19,7 +19,8 @@ public class EnemySkillUser : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        target = FindAnyObjectByType<Hurtbox>();
+        PlayerStatus player = FindAnyObjectByType<PlayerStatus>();
+        if (player != null) target = player.GetComponentInChildren<Hurtbox>();
     }
 
     // Update is called once per frame

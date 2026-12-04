@@ -3,25 +3,33 @@ using UnityEngine;
 public class EnemyProjectile : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 3f; // 弾の寿命
-
     private Rigidbody2D rb;
     private int damage;
+    private SpellContext ctx;
+    private SpellEffect[] onHit;   // 当たったときに起きる効果
+    private bool hasHit;           // もう当たったか（2回当たらないように）
+    [SerializeField] private Transform visual;         // 見た目（ダメージ判定の中心）
+    [SerializeField] private float hitRadius = 0.15f;  // ダメージ判定の半径（見た目の大きさに合わせる）
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // ダメージ判定：見た目の位置に Hurtbox が重なっているか、毎回調べる
+    void FixedUpdate()
     {
-        
-    }
+        if (hasHit) return;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Collider2D[] hits = Physics2D.OverlapCircleAll(visual.position, hitRadius); // 見た目の中心から半径hitRadiusの円の中にあるコライダーをすべて取得
+        foreach (Collider2D h in hits)
+        {
+            Hurtbox hb = h.GetComponent<Hurtbox>();
+            if (hb == null || hb.Team != Team.Player) continue; // 敵の Hurtbox 以外は無視
+            hb.TakeHit(damage); // ダメージを与える
+            Hit(); // 当たったときの効果の処理
+            break;
+        }
     }
 
 
@@ -36,25 +44,23 @@ public class EnemyProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // ① Hurtbox判定に当たった → ダメージを与えて消える
-        Hurtbox hurtbox = other.GetComponent<Hurtbox>();
-        if (hurtbox != null)
-        {
-            if (hurtbox.Team != Team.Player) return; // 敵（自分たち）の Hurtbox は無視
+        if (hasHit) return; // 既に当たっていれば何もしない
 
-            hurtbox.TakeHit(damage);
-            Destroy(gameObject);
-            return;
-        }
 
-        // ② それ以外のトリガー（剣の Hitbox、床の武器の範囲など）は無視
+        // ② ほかのトリガー（剣の Hitbox、床の武器の範囲など）は無視
         if (other.isTrigger) return;
 
-        // ③ 敵とプレイヤーの「体の判定」はすり抜ける（ダメージは Hurtbox が担当）
-        if (other.GetComponentInParent<EnemyStatus>() != null) return; // 敵(撃った本人も含む)はすり抜ける
-        if (other.GetComponentInParent<PlayerStatus>() != null) return;
+        // Hurtbox などのトリガーは無視（ダメージは上で調べる）
+        if (other.GetComponentInParent<IDamageable>() != null) return;  // 体はすり抜け
 
-        // ④ 残りは壁 → 消える
-        Destroy(gameObject); // 標的に当たると消滅する
+        // ④ 残りは壁
+        Hit();
+    }
+
+    void Hit()
+    {
+        hasHit = true;
+
+        Destroy(gameObject);
     }
 }

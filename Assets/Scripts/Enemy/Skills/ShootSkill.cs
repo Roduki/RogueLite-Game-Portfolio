@@ -6,6 +6,8 @@ public class ShootSkill : EnemySkill
 {
     public GameObject projectilePrefab; // 発射する弾のPrefab
     public float projectileSpeed = 5f; // 弾の速さ
+    public float shootHeight = 0.75f; // 弾の Visual の高さと同じにする
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,7 +26,8 @@ public class ShootSkill : EnemySkill
     {
         for (int i = 0; i < 3; i++)
         {
-            Vector2 dir = ((Vector2)target.Center - user.Rb.position).normalized;
+            Vector2 start = user.Rb.position + Vector2.up * shootHeight; // 見た目が出る位置
+            Vector2 dir = ((Vector2)target.Center - start).normalized;
             GameObject projectile = Instantiate(projectilePrefab, user.Rb.position, Quaternion.identity);
             projectile.GetComponent<EnemyProjectile>().Launch(dir * projectileSpeed, damage);
 

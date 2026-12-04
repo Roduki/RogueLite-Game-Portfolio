@@ -11,6 +11,8 @@ public class Hurtbox : MonoBehaviour
 
     private Collider2D col;
 
+
+
     // HurtBox判定の中心(敵はここを狙う)
     public Vector2 Center => col.bounds.center;　// Centerが呼ばれるたびにcol.bounds.centerを計算する(setがなくgetのみなので、他の値をCenterに入れることはできない)
 
