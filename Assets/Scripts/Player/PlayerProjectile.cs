@@ -9,7 +9,7 @@ public class PlayerProjectile : MonoBehaviour
     private SpellEffect[] onHit;   // 当たったときに起きる効果
     private bool hasHit;           // もう当たったか（2回当たらないように）
     [SerializeField] private Transform visual;         // 見た目（ダメージ判定の中心）
-    [SerializeField] private float hitRadius = 0.15f;  // ダメージ判定の半径（見た目の大きさに合わせる）
+    [SerializeField] private float hitRadius = 0.35f;  // ダメージ判定の半径（見た目の大きさに合わせる）
 
     void Awake()
     {
@@ -40,6 +40,10 @@ public class PlayerProjectile : MonoBehaviour
         this.damage = damage;
         rb.linearVelocity = velocity;
         Destroy(gameObject, lifeTime);
+
+        // 弾の見た目の向きを、飛んでいく方向に合わせる
+        float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        visual.rotation = Quaternion.Euler(0, 0, angle);
     }
 
 
@@ -73,5 +77,14 @@ public class PlayerProjectile : MonoBehaviour
             }
         }
         Destroy(gameObject);
+    }
+
+
+    // Sceneビューで見やすいように、ダメージ判定の範囲を表示する
+    void OnDrawGizmosSelected()
+    {
+        if (visual == null) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(visual.position, hitRadius);
     }
 }

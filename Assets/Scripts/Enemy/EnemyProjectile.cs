@@ -40,6 +40,10 @@ public class EnemyProjectile : MonoBehaviour
         rb.linearVelocity = velocity;
         Destroy(gameObject, lifeTime);
 
+        // 弾の見た目の向きを、飛んでいく方向に合わせる
+        float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+        visual.rotation = Quaternion.Euler(0, 0, angle);
+
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -62,5 +66,13 @@ public class EnemyProjectile : MonoBehaviour
         hasHit = true;
 
         Destroy(gameObject);
+    }
+
+    // Sceneビューで見やすいように、ダメージ判定の範囲を表示する
+    void OnDrawGizmosSelected()
+    {
+        if (visual == null) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(visual.position, hitRadius);
     }
 }

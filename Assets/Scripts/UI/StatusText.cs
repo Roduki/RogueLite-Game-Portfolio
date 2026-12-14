@@ -8,18 +8,23 @@ public class StatusText : MonoBehaviour
     [SerializeField] private TextMeshProUGUI attackText;
     [SerializeField] private Transform fillRootHp;
     [SerializeField] private Transform fillRootMp;
+    [SerializeField] private PlayerWeapon playerWeapon;
 
     void OnEnable()
     {
         status.OnHpChanged += UpdateHpText; // OnHpChangedにUpdateHpBarを登録する
         status.OnMpChanged += UpdateMpText; // OnMpChangedにUpdateMpBarを登録する
         status.OnAttackChanged += UpdateAttackText; // OnAttackChangedにUpdateAttackTextを登録する
+        playerWeapon.OnWeaponChanged += UpdateWeaponAttackText;
     }
 
 
     void OnDisable()
     {
         status.OnHpChanged -= UpdateHpText;　// OnHpChangedからUpdateHpBarを削除する
+        status.OnMpChanged -= UpdateMpText; // OnMpChangedからUpdateMpBarを削除する
+        status.OnAttackChanged -= UpdateAttackText; // OnAttackChangedからUpdateAttackTextを削除する
+        playerWeapon.OnWeaponChanged -= UpdateWeaponAttackText;
     }
 
 
@@ -41,6 +46,20 @@ public class StatusText : MonoBehaviour
 
     void UpdateAttackText(int attack)
     {
-        attackText.text = $"ATK: {attack}"; // 攻撃力のテキストを更新する
+        if (playerWeapon.CurrentWeapon == null) return;
+
+        if (playerWeapon.CurrentWeapon.attack > 0) {
+            attackText.text = $"ATK: {attack}(+{playerWeapon.CurrentWeapon.attack})"; // 攻撃力のテキストを更新する(+武器の攻撃力)
+        }
+        else
+        {
+            attackText.text = $"ATK: {attack}";
+        }
+        
+    }
+
+    void UpdateWeaponAttackText(WeaponData weaponData)
+    {
+        UpdateAttackText(status.Attack);
     }
 }

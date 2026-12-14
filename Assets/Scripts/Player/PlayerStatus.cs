@@ -24,6 +24,9 @@ public class PlayerStatus : MonoBehaviour, IDamageable
 
     bool statusOpening = false;
 
+    public event System.Action OnDied;          // 死んだときのお知らせ（1回だけ）
+    public bool IsDead { get; private set; }    // もう死んでいるか
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -79,10 +82,19 @@ public class PlayerStatus : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage)
     {
+        if (IsDead) return;
+
         hp = Mathf.Max(hp - damage, 0);
         OnHpChanged?.Invoke(hp, maxHp); // OnHpChangedが登録されていれば登録してる関数を実行する
+
+        if (hp == 0)
+        {
+            IsDead = true;
+            OnDied?.Invoke();
+        }
     }
 
+    // MP を消費する（消費できれば true、足りなければ false を返す）
     public bool TryUseMp(float cost)
     {
         if (mp < cost) return false;

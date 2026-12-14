@@ -5,7 +5,6 @@ public class Player : MonoBehaviour
 {
     [Header("速度")]
     [SerializeField] private float maxSpeed = 6f;          // 最高速度
-    [SerializeField] private float jumpSpeed = 1.5f;        // ジャンプの速度
 
     [Header("加減速 (単位/秒²)")]
     [SerializeField] private float acceleration = 40f;     // 同じ方向に加速するとき

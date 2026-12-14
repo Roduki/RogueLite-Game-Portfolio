@@ -7,21 +7,31 @@ public class EnemyWander : MonoBehaviour
     [SerializeField] private Vector2 idleTimeRange = new Vector2(1f, 3f);   // 止まる時間（最小〜最大）
     [SerializeField] private float wanderRadius = 5f;                       // 最初の位置から離れてよい距離
 
+    [Header("追いかけ")]
+    [SerializeField] private float chaseRange = 0f;     // この距離以内にプレイヤーがいたら追いかける（0 = 追いかけない）
+    [SerializeField] private float stopDistance = 0.9f; // ここまで近づいたら止まる
+    [SerializeField] private float chaseSpeed = 2.5f;   // 追いかける速さ
+
+    private PlayerStatus player;
+
     private Rigidbody2D rb;
     private Vector2 homePosition; // 最初の位置
     private Vector2 moveDir;      // 歩く方向
     private bool isMoving;        // 今歩いているか
     private float timer;          // 今の状態の残り時間
+    private EnemySkillUser skillUser;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        skillUser = GetComponent<EnemySkillUser>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         homePosition = rb.position;
+        player = FindAnyObjectByType<PlayerStatus>();
     }
 
     // Update is called once per frame
@@ -37,8 +47,23 @@ public class EnemyWander : MonoBehaviour
     // 物理の動きはFixedUpdateで行う
     private void FixedUpdate()
     {
+        // スキル使用中は止まる
+        if (skillUser != null && skillUser.IsUsingSkill)
+        {
+            rb.linearVelocity = Vector2.zero; // スキル使用中は止まる
+            return;
+        }
 
-        rb.linearVelocity = isMoving ? moveDir * moveSpeed : Vector2.zero;
+        // プレイヤーを追いかける
+        if (IsChasing())
+        {
+            Vector2 toPlayer = (Vector2)player.transform.position - rb.position;
+            rb.linearVelocity = toPlayer.magnitude > stopDistance ? toPlayer.normalized * chaseSpeed : Vector2.zero;
+        }
+
+        // それ以外はランダムウォーク
+        else
+            rb.linearVelocity = isMoving ? moveDir * moveSpeed : Vector2.zero;
     }
 
 
@@ -69,6 +94,14 @@ public class EnemyWander : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (isMoving) StartIdle();
+    }
+
+    // 置きかけ中か
+    bool IsChasing()
+    {
+        if (chaseRange <= 0f || player == null || player.IsDead) return false;
+
+        return Vector2.Distance(rb.position, player.transform.position) <= chaseRange;
     }
 
 }
