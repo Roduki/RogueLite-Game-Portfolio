@@ -2,14 +2,27 @@ using UnityEngine;
 
 public class EnemyWander : MonoBehaviour
 {
+    [Header("うろうろ歩き")]
+    [Tooltip("歩く速さ。EnemyData があれば、その Move Speed で上書きされる（これは予備の値）")]
     [SerializeField] private float moveSpeed = 2f;                          // 歩く速さ
+
+    [Tooltip("1回に歩く時間（秒）。X〜Y の間からランダムに選ぶ")]
     [SerializeField] private Vector2 moveTimeRange = new Vector2(1f, 2f);   // 歩く時間（最小〜最大）
+
+    [Tooltip("1回に止まる時間（秒）。X〜Y の間からランダムに選ぶ")]
     [SerializeField] private Vector2 idleTimeRange = new Vector2(1f, 3f);   // 止まる時間（最小〜最大）
+
+    [Tooltip("最初の位置から、これ以上離れたら戻る方向へ歩く")]
     [SerializeField] private float wanderRadius = 5f;                       // 最初の位置から離れてよい距離
 
     [Header("追いかけ")]
+    [Tooltip("プレイヤーがこの距離以内にいたら追いかける（0 = 追いかけない）")]
     [SerializeField] private float chaseRange = 0f;     // この距離以内にプレイヤーがいたら追いかける（0 = 追いかけない）
+
+    [Tooltip("プレイヤーにここまで近づいたら止まる（足元どうしの距離）")]
     [SerializeField] private float stopDistance = 0.9f; // ここまで近づいたら止まる
+
+    [Tooltip("追いかけるときの速さ")]
     [SerializeField] private float chaseSpeed = 2.5f;   // 追いかける速さ
 
     private PlayerStatus player;
@@ -32,6 +45,9 @@ public class EnemyWander : MonoBehaviour
     {
         homePosition = rb.position;
         player = FindAnyObjectByType<PlayerStatus>();
+
+        EnemyStatus status = GetComponent<EnemyStatus>();
+        if (status != null && status.Data != null) moveSpeed = status.Data.moveSpeed; // 種類ごとの速さを使う
     }
 
     // Update is called once per frame

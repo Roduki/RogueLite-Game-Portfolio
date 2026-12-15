@@ -5,7 +5,15 @@ using UnityEngine;
 public class EnemyStatus : MonoBehaviour, IDamageable
 {
     [SerializeField] private EnemyData data;
+    public EnemyData Data => data;
     public event System.Action<int, int> OnHpChanged; // お知らせの窓口(メソッドを登録するための変数)を用意する
+
+    // 死んだときのお知らせ（1回だけ）。誰が死んだか分かるように、自分（EnemyStatus）を渡す
+    public event System.Action<EnemyStatus> OnDied;
+
+    // もう死んでいるか（外からは読むだけ）
+    public bool IsDead { get; private set; }
+
 
     int hp;
     int maxHp;
@@ -27,8 +35,15 @@ public class EnemyStatus : MonoBehaviour, IDamageable
     //ダメージを受けたとき
     public void TakeDamage(int damage)
     {
+        if (IsDead) return; // すでに死んでいるなら何もしない
+
         hp = Mathf.Max(hp - damage, 0);
         OnHpChanged?.Invoke(hp, maxHp);
-        if (hp == 0) Destroy(gameObject);
+        if (hp == 0)
+        {
+            IsDead = true;
+            OnDied?.Invoke(this);
+            Destroy(gameObject);
+        }
     }
 }

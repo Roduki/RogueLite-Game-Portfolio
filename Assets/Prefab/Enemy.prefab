@@ -42,6 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5147183302133702052}
   - component: {fileID: 943509771953189403}
+  - component: {fileID: 4119828927779393515}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -124,6 +125,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &4119828927779393515
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 510868012872895910}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &583372598859179982
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,6 +254,7 @@ GameObject:
   - component: {fileID: 1401428608649582238}
   - component: {fileID: -3110457409331457242}
   - component: {fileID: 7143118111703950266}
+  - component: {fileID: 6850020556047724247}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -380,6 +404,21 @@ MonoBehaviour:
   body: {fileID: 943509771953189403}
   windupColor: {r: 1, g: 0.4, b: 0.4, a: 1}
   nextUseTime: []
+--- !u!114 &6850020556047724247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806970327543403813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 487f1a644bc87894d98ddcbc1ca60699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  animator: {fileID: 4119828927779393515}
+  body: {fileID: 943509771953189403}
+  faceRight: 1
 --- !u!1 &3419406264120363018
 GameObject:
   m_ObjectHideFlags: 0

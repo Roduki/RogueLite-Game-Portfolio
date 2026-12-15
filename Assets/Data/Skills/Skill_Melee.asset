@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Skill_Melee
   m_EditorClassIdentifier: Assembly-CSharp::MeleeSkill
   skillName: Melee
-  cooldown: 1.5
-  range: 1.2
+  damage: 8
+  range: 1.5
   windup: 0.4
   recovery: 0.5
-  damage: 8
+  cooldown: 1.5
   hitHeight: 0.5
   reach: 0.6
   hitRadius: 0.5
+  lungeDistance: 0.4

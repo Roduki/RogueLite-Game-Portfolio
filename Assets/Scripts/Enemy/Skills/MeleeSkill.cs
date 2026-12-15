@@ -5,9 +5,18 @@ using System.Collections;
 [CreateAssetMenu(menuName = "Game/Enemy Skills/MeleeSkill")]
 public class MeleeSkill : EnemySkill
 {
+    [Header("近接攻撃：当たり判定")]
+    [Tooltip("足元から、どの高さで攻撃を出すか（敵の体の中心くらい）")]
     public float hitHeight = 0.5f;  // 攻撃の高さ（敵の体の中心くらい）
+
+    [Tooltip("体の中心から、プレイヤーの方向へどれだけ前を殴るか")]
     public float reach = 0.6f;      // 体の中心から、どれだけ前を殴るか
+
+    [Tooltip("攻撃範囲（円）の半径。大きいほど当たりやすい")]
     public float hitRadius = 0.5f;  // 攻撃範囲の半径
+
+    [Header("近接攻撃：見た目")]
+    [Tooltip("攻撃するとき、体（Body）が前に飛び出す距離")]
     public float lungeDistance = 0.4f; // 見た目が飛び出す距離
 
 

@@ -19,4 +19,9 @@ public class Room : MonoBehaviour
 
         if (block != null) block.SetActive(false);
     }
+
+    public void DestroyRoom()
+    {
+        Destroy(gameObject);
+    }
 }

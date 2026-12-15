@@ -1,15 +1,25 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DungeonGenerator : MonoBehaviour
 {
-    [SerializeField] private Room startRoom;     // Lobby
-    [SerializeField] private Room bossRoom;      // Room_Boss
-    [SerializeField] private Room[] normalRooms; // Room_1 など（ランダムに選ぶ）
-    [SerializeField] private int roomCount = 8;  // スタートとボスを含めた部屋の数
+    [Header("階層")]
+    [Tooltip("[0] = 1階、[1] = 2階…。用意した数より深い階層は、最後のものを使う")]
+    [SerializeField] private FloorData[] floorData; // 階層ごとの部屋の種類などのデータ
+
     [SerializeField] private int roomSize = 21;  // 部屋の大きさ（＝部屋どうしの間
 
     [SerializeField] private int seed = 0;       // 乱数の種（0ならランダム）
+
+
+    [Tooltip("プレイヤー（次の階層でスタート地点に戻すため）")]
+    [SerializeField] private Rigidbody2D player;
+
+
+    private int floor = 1;          // 今の階層
+    private bool changingFloor;     // 作り直し中か（2回呼ばれないように）
+
 
     private static readonly Vector2Int[] Dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
@@ -19,19 +29,35 @@ public class DungeonGenerator : MonoBehaviour
 
     private readonly Dictionary<Vector2Int, int> distance = new(); // マス → スタートから何部屋目か
 
+    FloorData CurrentFloor => floorData[Mathf.Min(floor - 1, floorData.Length - 1)];
+
     void Awake()
     {
         if (seed == 0) seed = Random.Range(1, int.MaxValue);
         Random.InitState(seed);
         Debug.Log("Dungeon seed: " + seed);
 
+        Generate();
+    }
+
+    // 地図を作って、部屋を置く
+    void Generate()
+    {
+        // 前の階層の地図を消す（残っていると「もう部屋がある」と判断されて置けない）
+        cells.Clear();
+        doors.Clear();
+        distance.Clear();
+
         BuildMap();
         SpawnRooms();
     }
 
+
     // 地図を作る
     void BuildMap()
     {
+        int count = CurrentFloor.roomCount;
+
         // Lobby は上にしか出入口がないので、最初の部屋は必ず上
         Vector2Int start = Vector2Int.zero;
         AddCell(start, 0);
@@ -39,7 +65,7 @@ public class DungeonGenerator : MonoBehaviour
         Connect(start, Vector2Int.up); // スタートと一部屋目をつなぐ
 
         int tries = 0;
-        while(cells.Count < roomCount && tries < 1000)
+        while(cells.Count < count && tries < 1000)
         {
             tries++;
 
@@ -54,7 +80,7 @@ public class DungeonGenerator : MonoBehaviour
             Connect(from, next);
         }
 
-        if (cells.Count < roomCount) Debug.LogWarning("部屋を " + roomCount + " 個置けませんでした: " + cells.Count);
+        if (cells.Count < count) Debug.LogWarning("部屋を " + count + " 個置けませんでした: " + cells.Count);
 
     }
 
@@ -72,9 +98,9 @@ public class DungeonGenerator : MonoBehaviour
         foreach (Vector2Int c in cells)
         {
             Room prefab;
-            if (c == Vector2Int.zero) prefab = startRoom;
-            else if (c == boss) prefab = bossRoom;
-            else prefab = normalRooms[Random.Range(0, normalRooms.Length)];
+            if (c == Vector2Int.zero) prefab = CurrentFloor.startRoom;
+            else if (c == boss) prefab = CurrentFloor.bossRoom;
+            else prefab = CurrentFloor.normalRooms[Random.Range(0, CurrentFloor.normalRooms.Length)];
 
             Vector3 pos = new Vector3(c.x * roomSize, c.y * roomSize, 0);
             Room room = Instantiate(prefab, pos, Quaternion.identity, transform);
@@ -106,5 +132,39 @@ public class DungeonGenerator : MonoBehaviour
             if (doors.ContainsKey(c + d)) n++;
         }
         return n;
+    }
+
+    // 次の階層へ
+    public void NextFloor()
+    {
+        if (changingFloor) return; // 作り直し中なら無視
+        StartCoroutine(NextFloorRoutine());
+    }
+
+    IEnumerator NextFloorRoutine()
+    {
+        changingFloor = true;
+        floor++;
+        Debug.Log("階層: " + floor);
+
+        // 現在ある全ての部屋を消す
+        Room[] rooms = GetComponentsInChildren<Room>();
+        foreach (Room room in rooms)
+        {
+            room.DestroyRoom();
+        }
+
+        // 1フレーム待つ（Destroy が実行されるのを待つ）
+        yield return null;
+
+        // 部屋の再生成
+        Generate();
+
+        // プレイヤーをスタート地点に戻す
+        player.position = Vector2.zero; // 物理的な位置をすぐに移動
+        player.transform.position = Vector2.zero; // 見た目の位置
+        player.linearVelocity = Vector2.zero;
+
+        changingFloor = false;
     }
 }

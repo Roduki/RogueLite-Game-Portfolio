@@ -4,8 +4,14 @@ using System.Collections;
 [CreateAssetMenu(menuName = "Game/Enemy Skills/ShootSkill")] // スキルの名前置き換え
 public class ShootSkill : EnemySkill
 {
+    [Header("射撃：弾")]
+    [Tooltip("発射する弾のプレハブ（EnemyProjectile が付いたもの）")]
     public GameObject projectilePrefab; // 発射する弾のPrefab
+
+    [Tooltip("弾の速さ（1秒に進むマス数）")]
     public float projectileSpeed = 5f; // 弾の速さ
+
+    [Tooltip("狙いをつける高さ。弾の Visual の高さと同じにする")]
     public float shootHeight = 0.75f; // 弾の Visual の高さと同じにする
 
 
