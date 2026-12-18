@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 097d1c6b58a79034bb54e94c7a10ae78, type: 3}
+  m_Name: Skill_Shoot_Stinger
+  m_EditorClassIdentifier: Assembly-CSharp::ShootSkill
+  skillName: Shoot
+  damage: 2
+  range: 5
+  windup: 0.5
+  recovery: 0.5
+  cooldown: 3
+  projectilePrefab: {fileID: 2799640425640255368, guid: 497af6b661bf3d540a6b2dc11b1e1dca, type: 3}
+  projectileSpeed: 10
+  shootHeight: 0.75
+  bulletCount: 15

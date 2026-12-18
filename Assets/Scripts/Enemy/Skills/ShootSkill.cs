@@ -14,6 +14,9 @@ public class ShootSkill : EnemySkill
     [Tooltip("狙いをつける高さ。弾の Visual の高さと同じにする")]
     public float shootHeight = 0.75f; // 弾の Visual の高さと同じにする
 
+    [Tooltip("一回のスキルで放つ弾数")]
+    public int bulletCount = 3;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +33,7 @@ public class ShootSkill : EnemySkill
     // スキルの中身の処理
     public override IEnumerator Execute(EnemySkillUser user, Hurtbox target)
     {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < bulletCount; i++)
         {
             Vector2 start = user.Rb.position + Vector2.up * shootHeight; // 見た目が出る位置
             Vector2 dir = ((Vector2)target.Center - start).normalized;
