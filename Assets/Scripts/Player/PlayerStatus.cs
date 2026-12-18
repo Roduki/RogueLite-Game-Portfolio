@@ -18,6 +18,17 @@ public class PlayerStatus : MonoBehaviour, IDamageable
     [SerializeField] private float maxMp;
     [SerializeField] private float mpRegenPerSecond = 5f; // 1秒あたりの回復量
 
+    [Header("被弾")]
+    [Tooltip("ダメージを受けたあと、無敵になる時間（秒）")]
+    [SerializeField] private float invincibleTime = 1f;
+
+    private float invincibleTimer;                       // 無敵の残り時間
+    public bool IsInvincible => invincibleTimer > 0f;    // 今、無敵か
+    public float InvincibleTime => invincibleTime;       // 無敵時間( 点滅する側が使う)
+
+    public event System.Action OnDamaged;                // ダメージを受けたときのお知らせ
+
+
     public int Attack => attack;
     public float Mp => mp;
     public float MaxMp => maxMp;
@@ -43,6 +54,9 @@ public class PlayerStatus : MonoBehaviour, IDamageable
     // Update is called once per frame
     void Update()
     {
+        // 無敵の残り時間を減らす
+        if (invincibleTimer > 0f) invincibleTimer -= Time.deltaTime;
+
         if (mp < maxMp)
         {
             mp = Mathf.Min(mp + mpRegenPerSecond * Time.deltaTime, maxMp);
@@ -71,18 +85,11 @@ public class PlayerStatus : MonoBehaviour, IDamageable
                 OnHpChanged?.Invoke(hp, maxHp);
             }
         }
-
-        // スペースキーが押されたときダメージを受ける(テスト用)
-        if (kb.spaceKey.wasPressedThisFrame)
-        {
-            TakeDamage(10);
-        }
-
     }
 
-    public void TakeDamage(int damage)
+    public bool TakeDamage(int damage)
     {
-        if (IsDead) return;
+        if (IsDead || IsInvincible) return false;
 
         hp = Mathf.Max(hp - damage, 0);
         OnHpChanged?.Invoke(hp, maxHp); // OnHpChangedが登録されていれば登録してる関数を実行する
@@ -91,7 +98,14 @@ public class PlayerStatus : MonoBehaviour, IDamageable
         {
             IsDead = true;
             OnDied?.Invoke();
+            return true;
         }
+
+        invincibleTimer = invincibleTime; // 無敵時間をリセット
+        OnDamaged?.Invoke();
+
+        return true;
+
     }
 
     // MP を消費する（消費できれば true、足りなければ false を返す）

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyData_Saroshnieti
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Saroshnieti
-  hp: 3
-  maxHp: 3
+  hp: 12
+  maxHp: 12
   attack: 1
-  moveSpeed: 10
+  moveSpeed: 2

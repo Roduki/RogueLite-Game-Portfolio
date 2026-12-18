@@ -16,9 +16,12 @@ public class EnemyAnimation : MonoBehaviour
     private static readonly int IsMovingId = Animator.StringToHash("IsMoving");
     private Rigidbody2D rb;
 
+    private HitReaction reaction;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        reaction = GetComponent<HitReaction>();
     }
 
     void Update()
@@ -28,6 +31,9 @@ public class EnemyAnimation : MonoBehaviour
         // アニメーションが設定されていない敵（絵が1枚だけ）は、切り替えをしない
         if (animator != null && animator.runtimeAnimatorController != null)
             animator.SetBool(IsMovingId, v.magnitude > 0.05f);
+
+        // 押されている間は、向きを変えない（うしろを向いてしまうので）
+        if (reaction != null && reaction.IsActive) return;
 
         // 横に動いているときだけ向きを変える（止まったら最後の向きのまま）
         if (Mathf.Abs(v.x) > 0.05f)

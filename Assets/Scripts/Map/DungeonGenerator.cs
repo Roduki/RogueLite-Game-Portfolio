@@ -5,10 +5,10 @@ using UnityEngine;
 public class DungeonGenerator : MonoBehaviour
 {
     [Header("階層")]
-    [Tooltip("[0] = 1階、[1] = 2階…。用意した数より深い階層は、最後のものを使う")]
+    [Tooltip("[0] = 1階、[1] = 2階…。クリア画面に行かず、万一、用意した数より深い階層に行ってしまった場合、最後のものを使う")]
     [SerializeField] private FloorData[] floorData; // 階層ごとの部屋の種類などのデータ
 
-    [SerializeField] private int roomSize = 21;  // 部屋の大きさ（＝部屋どうしの間
+    [SerializeField] private int roomSize = 21;  // 部屋の大きさ（＝部屋どうしの間)
 
     [SerializeField] private int seed = 0;       // 乱数の種（0ならランダム）
 
@@ -30,6 +30,12 @@ public class DungeonGenerator : MonoBehaviour
     private readonly Dictionary<Vector2Int, int> distance = new(); // マス → スタートから何部屋目か
 
     FloorData CurrentFloor => floorData[Mathf.Min(floor - 1, floorData.Length - 1)];
+
+    // 全部の階層をクリアしたときのお知らせ
+    public event System.Action OnAllFloorsCleared;
+
+    // 今が最後の階層か（floorData の数 = 用意した階層の数）
+    public bool IsLastFloor => floor >= floorData.Length;
 
     void Awake()
     {
@@ -84,7 +90,7 @@ public class DungeonGenerator : MonoBehaviour
 
     }
 
-    // ②③ 部屋を置く
+    // 部屋を置く
     void SpawnRooms()
     {
         // スタートから一番遠いマスをボス部屋にする
@@ -138,6 +144,15 @@ public class DungeonGenerator : MonoBehaviour
     public void NextFloor()
     {
         if (changingFloor) return; // 作り直し中なら無視
+
+        // 最後の層なら、次の層へ行かず、「仮クリア」画面へ
+        if (IsLastFloor)
+        {
+            changingFloor = true;
+            OnAllFloorsCleared?.Invoke();
+            return;
+        }
+
         StartCoroutine(NextFloorRoutine());
     }
 

@@ -8,6 +8,8 @@ public class EnemyStatus : MonoBehaviour, IDamageable
     public EnemyData Data => data;
     public event System.Action<int, int> OnHpChanged; // お知らせの窓口(メソッドを登録するための変数)を用意する
 
+    public event System.Action OnDamaged;   // ダメージを受けたときのお知らせ
+
     // 死んだときのお知らせ（1回だけ）。誰が死んだか分かるように、自分（EnemyStatus）を渡す
     public event System.Action<EnemyStatus> OnDied;
 
@@ -33,17 +35,19 @@ public class EnemyStatus : MonoBehaviour, IDamageable
     }
 
     //ダメージを受けたとき
-    public void TakeDamage(int damage)
+    public bool TakeDamage(int damage)
     {
-        if (IsDead) return; // すでに死んでいるなら何もしない
+        if (IsDead) return false; // すでに死んでいるなら何もしない
 
         hp = Mathf.Max(hp - damage, 0);
         OnHpChanged?.Invoke(hp, maxHp);
+        OnDamaged?.Invoke();
         if (hp == 0)
         {
             IsDead = true;
             OnDied?.Invoke(this);
             Destroy(gameObject);
         }
+        return true;
     }
 }

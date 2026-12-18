@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyProjectile : MonoBehaviour
@@ -10,6 +11,9 @@ public class EnemyProjectile : MonoBehaviour
     private bool hasHit;           // もう当たったか（2回当たらないように）
     [SerializeField] private Transform visual;         // 見た目（ダメージ判定の中心）
     [SerializeField] private float hitRadius = 0.15f;  // ダメージ判定の半径（見た目の大きさに合わせる）
+
+    [Tooltip("遠距離弾: knockbackの強さ")]
+    [SerializeField] private float knockback = 4f;
 
     void Awake()
     {
@@ -26,7 +30,7 @@ public class EnemyProjectile : MonoBehaviour
         {
             Hurtbox hb = h.GetComponent<Hurtbox>();
             if (hb == null || hb.Team != Team.Player) continue; // 敵の Hurtbox 以外は無視
-            hb.TakeHit(damage); // ダメージを与える
+            hb.TakeHit(damage, visual.position, knockback); // ダメージを与える
             Hit(); // 当たったときの効果の処理
             break;
         }

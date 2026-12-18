@@ -11,6 +11,9 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField] private Transform visual;         // 見た目（ダメージ判定の中心）
     [SerializeField] private float hitRadius = 0.35f;  // ダメージ判定の半径（見た目の大きさに合わせる）
 
+    [Tooltip("近接攻撃: knockbackの強さ")]
+    [SerializeField] private float knockback = 4f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -27,7 +30,7 @@ public class PlayerProjectile : MonoBehaviour
         {
             Hurtbox hb = h.GetComponent<Hurtbox>();
             if (hb == null || hb.Team != Team.Enemy) continue; // 敵の Hurtbox 以外は無視
-            hb.TakeHit(damage); // ダメージを与える
+            hb.TakeHit(damage, visual.position, knockback); // ダメージを与える
             Hit(); // 当たったときの効果の処理
             break;
         }

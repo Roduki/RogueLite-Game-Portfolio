@@ -11,6 +11,7 @@ public class Hurtbox : MonoBehaviour
 
     private Collider2D col;
 
+    private HitReaction reaction;
 
 
     // HurtBox判定の中心(敵はここを狙う)
@@ -20,10 +21,18 @@ public class Hurtbox : MonoBehaviour
     {
         col = GetComponent<Collider2D>();
         owner = GetComponentInParent<IDamageable>(); // 親をたどって持ち主を探す
+        reaction = GetComponentInParent<HitReaction>();   // 付いていなければ null（反応しないだけ）
     }
 
-    public void TakeHit(int damage)
+    // damage:ダメージ、from:攻撃した位置、force:押す強さ
+    public void TakeHit(int damage, Vector2 from, float force)
     {
-        owner.TakeDamage(damage);
+        bool hit = owner.TakeDamage(damage);
+
+        // ダメージを通ったときだけ、攻撃と反対の方向へ押して止める
+        if (hit && reaction != null)
+        {
+            reaction.Apply(Center - from, force);
+        }
     }
 }

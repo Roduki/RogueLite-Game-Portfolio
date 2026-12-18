@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Saroshnieti_Override
+  m_Controller: {fileID: 9100000, guid: 473150a7c19090f43ae259770169d425, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 6cf096d751777f041ae0493f999e7ee5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 15d0e224931c87445bbf4e355c73f62e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f614458fc381fa945a0dd326e09a3217, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 15d0e224931c87445bbf4e355c73f62e, type: 2}

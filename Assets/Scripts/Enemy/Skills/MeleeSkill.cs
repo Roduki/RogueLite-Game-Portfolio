@@ -15,9 +15,13 @@ public class MeleeSkill : EnemySkill
     [Tooltip("攻撃範囲（円）の半径。大きいほど当たりやすい")]
     public float hitRadius = 0.5f;  // 攻撃範囲の半径
 
+    [Tooltip("近接攻撃: knockbackの強さ")]
+    public float knockback = 6f;
+
     [Header("近接攻撃：見た目")]
     [Tooltip("攻撃するとき、体（Body）が前に飛び出す距離")]
     public float lungeDistance = 0.4f; // 見た目が飛び出す距離
+
 
 
     public override IEnumerator Execute(EnemySkillUser user, Hurtbox target)
@@ -40,7 +44,7 @@ public class MeleeSkill : EnemySkill
             Hurtbox hb = c.GetComponent<Hurtbox>();
             if (hb != null && hb.Team == Team.Player)
             {
-                hb.TakeHit(damage);
+                hb.TakeHit(damage, center, knockback);
             }
         }
 

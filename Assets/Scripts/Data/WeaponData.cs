@@ -11,5 +11,7 @@ public class WeaponData : ScriptableObject
     public int magicAttack = 0;                            // 魔法攻撃力
     public float cooldown = 0.35f;                         // 次に振れるまでの時間
 
+    public float knockback = 8f;
+
     public WeaponAction action;                            // 武器(アイテム)を使ったときの動き（追加）
 }

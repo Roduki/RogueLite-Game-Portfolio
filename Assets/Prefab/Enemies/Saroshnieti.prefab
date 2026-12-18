@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2089792458810354129
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -4054408391895922624, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: knockbackMultiplier
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3110457409331457242, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: chaseRange
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -3110457409331457242, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: stopDistance
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 943509771953189403, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 2d95c8ae380658e49ad9c7486b46aff5, type: 3}
+    - target: {fileID: 943509771953189403, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1806970327543403813, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_Name
+      value: Saroshnieti
+      objectReference: {fileID: 0}
+    - target: {fileID: 4119828927779393515, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: c6952d680a74bff469e588f48a8eb8a4, type: 2}
+    - target: {fileID: 4155178635968197680, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143118111703950266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: skills.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143118111703950266, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: 'skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f2a1bdb8e1b4ce4a9d12e1f4a7f37f1, type: 2}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455139275662724049, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cba4a2eeb2512d746ac56196ca135e10, type: 3}

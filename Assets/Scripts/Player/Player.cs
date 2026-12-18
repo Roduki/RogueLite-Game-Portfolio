@@ -26,9 +26,12 @@ public class Player : MonoBehaviour
     private bool jumpRequested; // ジャンプ要求
     private bool isGrounded; // 地面に接地しているかどうか
 
+    private HitReaction reaction; // playerについてるHitReaciton script
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        reaction = GetComponent<HitReaction>();
         rb = GetComponent<Rigidbody2D>();
         
     }
@@ -77,6 +80,9 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (reaction != null && reaction.IsActive) return;   // 反応中は操作できない
+
+
         float currentX = rb.linearVelocityX;
         float targetX = inputX * maxSpeed;
 

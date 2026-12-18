@@ -34,10 +34,13 @@ public class EnemyWander : MonoBehaviour
     private float timer;          // 今の状態の残り時間
     private EnemySkillUser skillUser;
 
+    private HitReaction reaction;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         skillUser = GetComponent<EnemySkillUser>();
+        reaction = GetComponent<HitReaction>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -63,6 +66,8 @@ public class EnemyWander : MonoBehaviour
     // 物理の動きはFixedUpdateで行う
     private void FixedUpdate()
     {
+        if (reaction != null && reaction.IsActive) return;   // 反応中は歩かない
+
         // スキル使用中は止まる
         if (skillUser != null && skillUser.IsUsingSkill)
         {

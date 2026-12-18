@@ -25,7 +25,7 @@ public class AttackHitBox : MonoBehaviour
 
         // ダメージを与える
         int damage = playerStatus.Attack + playerWeapon.CurrentWeapon.attack;
-        hb.TakeHit(damage);
+        hb.TakeHit(damage, playerStatus.transform.position, playerWeapon.CurrentWeapon.knockback);
 
     }
 

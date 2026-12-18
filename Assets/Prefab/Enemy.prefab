@@ -135,7 +135,7 @@ Animator:
   m_GameObject: {fileID: 510868012872895910}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 473150a7c19090f43ae259770169d425, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -255,6 +255,8 @@ GameObject:
   - component: {fileID: -3110457409331457242}
   - component: {fileID: 7143118111703950266}
   - component: {fileID: 6850020556047724247}
+  - component: {fileID: -231162013936672010}
+  - component: {fileID: -4054408391895922624}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -419,6 +421,36 @@ MonoBehaviour:
   animator: {fileID: 4119828927779393515}
   body: {fileID: 943509771953189403}
   faceRight: 1
+--- !u!114 &-231162013936672010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806970327543403813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b739354bcd3382b408ea55d9d3174497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFlash
+  body: {fileID: 943509771953189403}
+  hitColor: {r: 1, g: 1, b: 1, a: 0.3}
+  flashTime: 0.1
+--- !u!114 &-4054408391895922624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806970327543403813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae20a66fe62a8ca468052040a2809f01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitReaction
+  knockbackMultiplier: 1
+  knockbackTime: 0.08
+  stunTime: 0.12
 --- !u!1 &3419406264120363018
 GameObject:
   m_ObjectHideFlags: 0
