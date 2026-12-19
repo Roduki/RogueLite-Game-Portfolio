@@ -14,6 +14,8 @@ public class EnemySkillUser : MonoBehaviour
     public Transform Body => body.transform;
     private Hurtbox target;
 
+    private Color baseColor; // 体の元の色（ボスごとに違うので覚えておく）
+
     private EnemyStatus status;
     public int Attack => status.Data.attack;
 
@@ -26,6 +28,7 @@ public class EnemySkillUser : MonoBehaviour
         Rb = GetComponent<Rigidbody2D>();
         nextUseTime = new float[skills.Length];
         status = GetComponent<EnemyStatus>();
+        baseColor = body.color;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -77,7 +80,7 @@ public class EnemySkillUser : MonoBehaviour
         {
             float k = t / time; // 0 → 1 (構えの進み具合い)
             bool red = Mathf.FloorToInt(t / 0.08f) % 2 == 0; // 0.08秒ごとに切り替え
-            body.color = red ? windupColor : Color.white;
+            body.color = red ? windupColor : baseColor;
 
             // 横に広がって、縦に縮む（最大 20%）
             body.transform.localScale = new Vector3(baseScale.x * (1f + 0.2f * k), baseScale.y * (1f - 0.2f * k), baseScale.z);
@@ -85,7 +88,7 @@ public class EnemySkillUser : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
-        body.color = Color.white; // 元に戻す
+        body.color = baseColor; // 元に戻す
         body.transform.localScale = baseScale; // 元に戻す
     }
 }

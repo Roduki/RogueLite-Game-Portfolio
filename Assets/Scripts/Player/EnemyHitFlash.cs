@@ -15,8 +15,13 @@ public class EnemyHitFlash : MonoBehaviour
     [SerializeField] private float flashTime = 0.1f;
 
     private EnemyStatus status;
+    private Color baseColor; // 体の元の色（ボスごとに違うので覚えておく）
 
-    void Awake() { status = GetComponent<EnemyStatus>(); }
+    void Awake()
+    {
+        status = GetComponent<EnemyStatus>();
+        baseColor = body.color;
+    }
     void OnEnable() { status.OnDamaged += HandleDamaged; }
     void OnDisable() { status.OnDamaged -= HandleDamaged; }
 
@@ -30,6 +35,6 @@ public class EnemyHitFlash : MonoBehaviour
     {
         body.color = hitColor;
         yield return new WaitForSeconds(flashTime);
-        body.color = Color.white;
+        body.color = baseColor;
     }
 }
