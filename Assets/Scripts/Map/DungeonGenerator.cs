@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class DungeonGenerator : MonoBehaviour
@@ -19,6 +20,8 @@ public class DungeonGenerator : MonoBehaviour
 
     [Header("暗転")]
     [SerializeField] private CanvasGroup blackoutOverlay;
+    [SerializeField] private TextMeshProUGUI floorText;
+
     [SerializeField] private float fadeTime = 1f;
 
 
@@ -171,6 +174,8 @@ public class DungeonGenerator : MonoBehaviour
         yield return Fade(0f, 1f); // 暗くする
         floor++;
         Debug.Log("階層: " + floor);
+        yield return DisplayText();
+
 
         // 現在ある全ての部屋を消す
         Room[] rooms = GetComponentsInChildren<Room>();
@@ -206,5 +211,12 @@ public class DungeonGenerator : MonoBehaviour
             yield return null;
         }
         blackoutOverlay.alpha = to;
+    }
+
+    IEnumerator DisplayText()
+    {
+        floorText.text = $"Floor {floor}";
+        yield return new WaitForSecondsRealtime(1.5f);
+        floorText.text = "";
     }
 }

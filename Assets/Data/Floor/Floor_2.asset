@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Floor_2
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   roomCount: 10
-  startRoom: {fileID: 5694471802728955626, guid: ac1cece5aac972847a411d0a89b63656, type: 3}
+  startRoom: {fileID: 5694471802728955626, guid: 1e738f13846f2794a8e730fdfe211cd6, type: 3}
   normalRooms:
   - {fileID: -2677438601667870952, guid: f1e1b45a57ce807468c6debcbdedc90e, type: 3}
   - {fileID: 1414627762692088959, guid: b692a66fd0e4a39449733d5dd9f6021a, type: 3}
