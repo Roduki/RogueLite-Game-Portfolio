@@ -14,12 +14,18 @@ public class EnemySkillUser : MonoBehaviour
     public Transform Body => body.transform;
     private Hurtbox target;
 
+    private EnemyStatus status;
+    public int Attack => status.Data.attack;
+
+
+
     PlayerStatus player;
 
     private void Awake()
     {
         Rb = GetComponent<Rigidbody2D>();
         nextUseTime = new float[skills.Length];
+        status = GetComponent<EnemyStatus>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

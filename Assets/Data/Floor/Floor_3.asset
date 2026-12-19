@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538f20e19778e614d9af044b9291695c, type: 3}
+  m_Name: Floor_3
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  roomCount: 10
+  startRoom: {fileID: 5694471802728955626, guid: ac1cece5aac972847a411d0a89b63656, type: 3}
+  normalRooms:
+  - {fileID: -2677438601667870952, guid: f1e1b45a57ce807468c6debcbdedc90e, type: 3}
+  - {fileID: 1414627762692088959, guid: b692a66fd0e4a39449733d5dd9f6021a, type: 3}
+  - {fileID: 7559382525736138918, guid: b282e7a41fd070d40a3a0ab353c0dfe4, type: 3}
+  - {fileID: 7559382525736138918, guid: 9251021e33150bc4ba605aa7558c3711, type: 3}
+  - {fileID: 7559382525736138918, guid: 489fc5046113c554ebba76864b983a68, type: 3}
+  - {fileID: 7559382525736138918, guid: c77362226c4b22c4788fae0ddfdc24f0, type: 3}
+  - {fileID: 7559382525736138918, guid: 1293933c7292e1d479def11578b6cf09, type: 3}
+  bossRoom: {fileID: 1452290221795083874, guid: 07862c058edc4e640ac709995b52470f, type: 3}
+  enemyTable:
+  - prefab: {fileID: 5086576207934076651, guid: f20347a9f09f29b4990fabcbf51c810e, type: 3}
+    weight: 2
+  - prefab: {fileID: 293801443281550580, guid: 6eb31ead0211442428a17e812865e177, type: 3}
+    weight: 2
+  - prefab: {fileID: 5920787514199302915, guid: 1233dbd99e0e9014c9c2c79429e8832b, type: 3}
+    weight: 1
+  enemiesPerRoom: {x: 3, y: 5}

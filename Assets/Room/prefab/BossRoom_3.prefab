@@ -484,7 +484,7 @@ GameObject:
   - component: {fileID: 1452290221795083874}
   - component: {fileID: 1583462719749128286}
   m_Layer: 0
-  m_Name: BossRoom
+  m_Name: BossRoom_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -524,6 +524,7 @@ MonoBehaviour:
   blockDown: {fileID: 3676611468077317152}
   blockLeft: {fileID: 7897409453968307976}
   blockRight: {fileID: 2269181973473462876}
+  spawnPointsRoot: {fileID: 0}
 --- !u!114 &1583462719749128286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6541,7 +6542,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 5, y: -4, z: 0}
     second:
       serializedVersion: 2
@@ -6551,7 +6552,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 9, y: -4, z: 0}
     second:
       serializedVersion: 2
@@ -6681,7 +6682,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 5, y: 2, z: 0}
     second:
       serializedVersion: 2
@@ -6691,7 +6692,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 9, y: 2, z: 0}
     second:
       serializedVersion: 2
@@ -7848,17 +7849,17 @@ CompositeCollider2D:
       - X: -80000000
         Y: 20000000
     - - X: 60000000
-        Y: 30000000
+        Y: 50000000
       - X: 50000000
-        Y: 30000000
+        Y: 50000000
       - X: 50000000
         Y: 20000000
       - X: 60000000
         Y: 20000000
     - - X: -40000000
-        Y: 30000000
+        Y: 50000000
       - X: -50000000
-        Y: 30000000
+        Y: 50000000
       - X: -50000000
         Y: 20000000
       - X: -40000000
@@ -7875,6 +7876,14 @@ CompositeCollider2D:
         Y: -100000000
       - X: -10000000
         Y: -100000000
+    - - X: -40000000
+        Y: -10000000
+      - X: -50000000
+        Y: -10000000
+      - X: -50000000
+        Y: -40000000
+      - X: -40000000
+        Y: -40000000
     - - X: 110000000
         Y: -10000000
       - X: 90000000
@@ -7887,18 +7896,10 @@ CompositeCollider2D:
         Y: -100000000
       - X: 110000000
         Y: -100000000
-    - - X: -40000000
-        Y: -30000000
-      - X: -50000000
-        Y: -30000000
-      - X: -50000000
-        Y: -40000000
-      - X: -40000000
-        Y: -40000000
     - - X: 60000000
-        Y: -30000000
+        Y: -10000000
       - X: 50000000
-        Y: -30000000
+        Y: -10000000
       - X: 50000000
         Y: -40000000
       - X: 60000000
@@ -7918,12 +7919,12 @@ CompositeCollider2D:
       - {x: -10, y: 10.99997}
       - {x: -9.99997, y: 2}
     - - {x: 5.999971, y: 2}
-      - {x: 5.999971, y: 3}
-      - {x: 5, y: 2.999971}
+      - {x: 5.999971, y: 5}
+      - {x: 5, y: 4.999971}
       - {x: 5.000029, y: 2}
     - - {x: -4.000029, y: 2}
-      - {x: -4.000029, y: 3}
-      - {x: -5, y: 2.999971}
+      - {x: -4.000029, y: 5}
+      - {x: -5, y: 4.999971}
       - {x: -4.999971, y: 2}
     - - {x: 10.99997, y: -10}
       - {x: 10.99997, y: -1}
@@ -7931,20 +7932,20 @@ CompositeCollider2D:
       - {x: 8.99997, y: -8}
       - {x: 2, y: -8.00003}
       - {x: 2.0000293, y: -10}
+    - - {x: 5.999971, y: -4}
+      - {x: 5.999971, y: -1}
+      - {x: 5, y: -1.0000293}
+      - {x: 5.000029, y: -4}
+    - - {x: -4.000029, y: -4}
+      - {x: -4.000029, y: -1}
+      - {x: -5, y: -1.0000293}
+      - {x: -4.999971, y: -4}
     - - {x: -1.0000293, y: -10}
       - {x: -1.0000293, y: -8}
       - {x: -8, y: -7.9999704}
       - {x: -8.00003, y: -1}
       - {x: -10, y: -1.0000293}
       - {x: -9.99997, y: -10}
-    - - {x: 5.999971, y: -4}
-      - {x: 5.999971, y: -3}
-      - {x: 5, y: -3.0000293}
-      - {x: 5.000029, y: -4}
-    - - {x: -4.000029, y: -4}
-      - {x: -4.000029, y: -3}
-      - {x: -5, y: -3.0000293}
-      - {x: -4.999971, y: -4}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
@@ -7957,10 +7958,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7582962376103623360}
     m_Modifications:
+    - target: {fileID: 469026091306863469, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 469026091306863469, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.0268918
+      objectReference: {fileID: 0}
+    - target: {fileID: 469026091306863469, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1335863118273195091, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
       propertyPath: m_Name
       value: KingSlime
       objectReference: {fileID: 0}
+    - target: {fileID: 6867772735977450064, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
+      propertyPath: stopDistance
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7546662495987473100, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
+      propertyPath: 'skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f253feb021daabe4998afb1eab6a3b35, type: 2}
     - target: {fileID: 7849682005492888231, guid: 577c0203ff29d6c4d8be832f977da03d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.92

@@ -17,6 +17,11 @@ public class DungeonGenerator : MonoBehaviour
     [SerializeField] private Rigidbody2D player;
 
 
+    [Header("暗転")]
+    [SerializeField] private CanvasGroup blackoutOverlay;
+    [SerializeField] private float fadeTime = 1f;
+
+
     private int floor = 1;          // 今の階層
     private bool changingFloor;     // 作り直し中か（2回呼ばれないように）
 
@@ -113,6 +118,10 @@ public class DungeonGenerator : MonoBehaviour
             room.name = prefab.name + " " + c;
 
             foreach (Vector2Int dir in doors[c]) room.Open(dir);
+            
+
+            // 通常部屋だけ敵を出す（スタートとボス部屋には出さない）
+            if (c != Vector2Int.zero && c != boss) room.SpawnEnemies(CurrentFloor);
         }
     }
 
@@ -159,6 +168,7 @@ public class DungeonGenerator : MonoBehaviour
     IEnumerator NextFloorRoutine()
     {
         changingFloor = true;
+        yield return Fade(0f, 1f); // 暗くする
         floor++;
         Debug.Log("階層: " + floor);
 
@@ -180,6 +190,21 @@ public class DungeonGenerator : MonoBehaviour
         player.transform.position = Vector2.zero; // 見た目の位置
         player.linearVelocity = Vector2.zero;
 
+        yield return Fade(1f, 0f); // 明るくする
         changingFloor = false;
+    }
+
+
+    // from から to へ徐々に透明度を変化する
+    IEnumerator Fade(float from, float to)
+    {
+        float t = 0f;
+        while (t < fadeTime)
+        {
+            t += Time.unscaledDeltaTime;
+            blackoutOverlay.alpha = Mathf.Lerp(from, to, t / fadeTime);
+            yield return null;
+        }
+        blackoutOverlay.alpha = to;
     }
 }

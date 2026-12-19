@@ -17,4 +17,11 @@ MonoBehaviour:
   normalRooms:
   - {fileID: -2677438601667870952, guid: f1e1b45a57ce807468c6debcbdedc90e, type: 3}
   - {fileID: 1414627762692088959, guid: b692a66fd0e4a39449733d5dd9f6021a, type: 3}
+  - {fileID: 7559382525736138918, guid: b282e7a41fd070d40a3a0ab353c0dfe4, type: 3}
   bossRoom: {fileID: 1452290221795083874, guid: 68bf80ff95c55a34ea5cde79ce1b5141, type: 3}
+  enemyTable:
+  - prefab: {fileID: 5086576207934076651, guid: f20347a9f09f29b4990fabcbf51c810e, type: 3}
+    weight: 100
+  - prefab: {fileID: 293801443281550580, guid: 6eb31ead0211442428a17e812865e177, type: 3}
+    weight: 1
+  enemiesPerRoom: {x: 2, y: 4}

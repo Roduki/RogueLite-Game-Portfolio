@@ -9,6 +9,7 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private CanvasGroup redOverlay;
     [SerializeField] private CanvasGroup gameOverText;
     [SerializeField] private CanvasGroup retryButton;
+    [SerializeField] private CanvasGroup titleButton;
     [SerializeField] private float slowTimeScale = 0.3f; // 死んだ直後のスローの速さ
 
     void Awake()
@@ -17,6 +18,7 @@ public class GameOverUI : MonoBehaviour
         Hide(redOverlay);
         Hide(gameOverText);
         Hide(retryButton);
+        Hide(titleButton);
     }
 
     void OnEnable() { player.OnDied += HandleDied; }
@@ -46,6 +48,11 @@ public class GameOverUI : MonoBehaviour
 
         retryButton.interactable = true;
         retryButton.blocksRaycasts = true;
+
+
+        yield return Fade(titleButton, 0.3f);
+        titleButton.interactable = true;
+        titleButton.blocksRaycasts = true;
 
 
     }
@@ -91,5 +98,11 @@ public class GameOverUI : MonoBehaviour
     public void Retry()
     {
         SceneLoader.Load(SceneLoader.Game); // 現在のシーンを再読み込み
+    }
+
+    // Back To Title ボタンが押されたときに
+    public void BackToTitle()
+    {
+        SceneLoader.Load(SceneLoader.Title);
     }
 }

@@ -44,7 +44,7 @@ public class MeleeSkill : EnemySkill
             Hurtbox hb = c.GetComponent<Hurtbox>();
             if (hb != null && hb.Team == Team.Player)
             {
-                hb.TakeHit(damage, center, knockback);
+                hb.TakeHit(user.Attack + damage, center, knockback);
             }
         }
 

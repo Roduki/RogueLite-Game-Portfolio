@@ -17,5 +17,4 @@ public class Stairs : MonoBehaviour
         DungeonGenerator dungeon = GetComponentInParent<DungeonGenerator>();
         dungeon.NextFloor();
     }
-
 }

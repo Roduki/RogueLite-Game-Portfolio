@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: KingSlime
   hp: 100
   maxHp: 100
-  attack: 8
+  attack: 1
   moveSpeed: 1

@@ -38,7 +38,7 @@ public class ShootSkill : EnemySkill
             Vector2 start = user.Rb.position + Vector2.up * shootHeight; // 見た目が出る位置
             Vector2 dir = ((Vector2)target.Center - start).normalized;
             GameObject projectile = Instantiate(projectilePrefab, user.Rb.position, Quaternion.identity);
-            projectile.GetComponent<EnemyProjectile>().Launch(dir * projectileSpeed, damage);
+            projectile.GetComponent<EnemyProjectile>().Launch(dir * projectileSpeed, user.Attack + damage);
 
             yield return new WaitForSeconds(0.1f);
         }

@@ -8,7 +8,7 @@ public abstract class EnemySkill : ScriptableObject
     [Tooltip("スキルの名前（メモ用）")]
     public string skillName;
 
-    [Tooltip("プレイヤーに与えるダメージ")]
+    [Tooltip("スキルの攻撃力(基礎攻撃力に加算される)")]
     public int damage = 2;
 
     [Header("使う条件")]
